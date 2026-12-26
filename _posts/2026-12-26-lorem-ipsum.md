@@ -2,19 +2,19 @@
 title: "Lorem Ipsum"
 description: "Testovací článok."
 ---
-
-# Lorem Ipsum
-
+# Hlavný nadpis
 Toto je test.
 
+## Prvá časť
+
 > Mám v čižme hada.
-> 
 
-<aside>
-💡
+## Druhá časť
 
-Mám rád ázijskú kuchyňu.
+💡 Mám rád ázijskú kuchyňu.
 
-</aside>
+# Zdroje
+
+## Web
 
 [www.sme.sk](http://www.sme.sk)
