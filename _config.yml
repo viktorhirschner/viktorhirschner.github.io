@@ -1,0 +1,26 @@
+# ---------------------------------------------------------------
+# Základné nastavenia blogu. Po zmene stačí uložiť – web sa znovu
+# zostaví sám (na GitHub Pages / Cloudflare Pages).
+# ---------------------------------------------------------------
+
+title: "[Vaše meno]"                 # ZMEŇTE: názov webu / vaše meno
+description: "[Jedna veta o tom, o čom píšete.]"   # ZMEŇTE
+author: "[Vaše meno]"                # ZMEŇTE
+url: "https://www.vasa-domena.sk"    # ZMEŇTE: adresa vašej domény
+lang: sk
+
+permalink: /:title/
+markdown: kramdown
+timezone: Europe/Bratislava
+
+exclude:
+  - README.md
+  - NAVOD.md
+  - Gemfile
+  - Gemfile.lock
+
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+  - scope: { path: "" }
+    values: { layout: "default" }

@@ -1,0 +1,11 @@
+---
+layout: default
+title: Články
+permalink: /clanky/
+---
+<h1 class="nadpis-stranky">Články</h1>
+{%- assign roky = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- for rok in roky %}
+<h2 class="sekcia">{{ rok.name }}</h2>
+{% include zoznam.html posts=rok.items %}
+{%- endfor %}

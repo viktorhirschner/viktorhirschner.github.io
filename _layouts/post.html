@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="clanok">
+  <header>
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{% include datum.html d=page.date %}</time>
+      {%- assign slov = content | number_of_words -%}
+      {%- assign minuty = slov | divided_by: 200 | plus: 1 %} · {{ minuty }} min čítania</p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="perex">{{ page.description }}</p>{% endif %}
+  </header>
+  <div class="text">
+    {{ content }}
+  </div>
+  <p class="spat"><a href="{{ '/clanky/' | relative_url }}">← Všetky články</a></p>
+</article>

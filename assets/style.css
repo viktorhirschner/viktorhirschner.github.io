@@ -1,0 +1,105 @@
+/* -------- Farby a písmo – tu sa dá vzhľad ľahko upraviť -------- */
+:root {
+  --papier: #f7f4ee;
+  --text: #22201c;
+  --tlmeny: #77716a;
+  --linka: #e2ddd3;
+  --akcent: #2f4a3a;          /* tmavá borovicová zelená */
+  --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+  --sirka: 38rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #171816;
+    --text: #e6e2da;
+    --tlmeny: #9a958c;
+    --linka: #2c2d2a;
+    --akcent: #9cc2a8;
+  }
+}
+
+* { box-sizing: border-box; }
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto;
+  max-width: calc(var(--sirka) + 3rem);
+  padding: 0 1.5rem;
+  background: var(--papier);
+  color: var(--text);
+  font-family: var(--serif);
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--akcent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--akcent); color: var(--papier); }
+
+/* -------- Hlavička a pätička -------- */
+.hlavicka {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 1rem; flex-wrap: wrap;
+  padding: 2.5rem 0 0;
+  font-family: var(--sans); font-size: 0.85rem;
+}
+.znacka { color: var(--text); text-decoration: none; font-weight: 600; letter-spacing: 0.01em; }
+.hlavicka nav { display: flex; gap: 1.4rem; }
+.hlavicka nav a { color: var(--tlmeny); text-decoration: none; }
+.hlavicka nav a:hover, .hlavicka nav a[aria-current] { color: var(--text); }
+
+main { padding: 4.5rem 0 3rem; }
+
+.paticka {
+  border-top: 1px solid var(--linka);
+  padding: 1.5rem 0 3rem; margin-top: 2rem;
+  font-family: var(--sans); font-size: 0.78rem; color: var(--tlmeny);
+}
+.paticka a { color: inherit; }
+
+/* -------- Úvod na hlavnej stránke -------- */
+.uvod { margin-bottom: 4.5rem; }
+.uvod h1 { font-size: 2.1rem; line-height: 1.2; font-weight: 500; margin: 0 0 1.2rem; letter-spacing: -0.01em; }
+.uvod p { font-size: 1.12rem; margin: 0 0 1rem; }
+.uvod .odkazy { font-family: var(--sans); font-size: 0.85rem; color: var(--tlmeny); margin-top: 1.5rem; }
+
+.sekcia {
+  font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--tlmeny);
+  margin: 3rem 0 0.5rem;
+}
+.nadpis-stranky { font-size: 2rem; font-weight: 500; margin: 0 0 1rem; }
+
+/* -------- Zoznam článkov -------- */
+.zoznam { list-style: none; margin: 0; padding: 0; }
+.zoznam li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+  padding: 1.1rem 0; border-bottom: 1px solid var(--linka);
+}
+.zoznam a { text-decoration: none; color: var(--text); }
+.zoznam .nazov { display: block; font-size: 1.15rem; line-height: 1.35; }
+.zoznam a:hover .nazov { color: var(--akcent); }
+.zoznam .popis { display: block; color: var(--tlmeny); font-size: 0.95rem; margin-top: 0.2rem; }
+.zoznam time { flex-shrink: 0; font-family: var(--sans); font-size: 0.78rem; color: var(--tlmeny); white-space: nowrap; }
+@media (max-width: 34rem) {
+  .zoznam li { flex-direction: column; gap: 0.3rem; }
+}
+
+/* -------- Článok -------- */
+.clanok header { margin-bottom: 2.5rem; }
+.clanok .meta { font-family: var(--sans); font-size: 0.8rem; color: var(--tlmeny); margin: 0 0 0.8rem; }
+.clanok h1 { font-size: 2.3rem; line-height: 1.18; font-weight: 500; margin: 0; letter-spacing: -0.015em; }
+.clanok .perex { font-size: 1.2rem; color: var(--tlmeny); margin: 1rem 0 0; line-height: 1.5; }
+.text { font-size: 1.05rem; hyphens: auto; }
+.text p, .text ul, .text ol { margin: 0 0 1.3rem; }
+.text h2 { font-size: 1.4rem; font-weight: 600; margin: 2.8rem 0 0.8rem; line-height: 1.3; }
+.text h3 { font-size: 1.15rem; font-weight: 600; margin: 2rem 0 0.6rem; }
+.text li { margin-bottom: 0.4rem; }
+.text blockquote {
+  margin: 2rem 0; padding: 0 0 0 1.3rem;
+  border-left: 2px solid var(--akcent); color: var(--tlmeny); font-style: italic;
+}
+.text code { font-size: 0.88em; background: var(--linka); padding: 0.1em 0.35em; border-radius: 3px; }
+.text img { max-width: 100%; height: auto; display: block; margin: 2rem auto; }
+.text hr { border: 0; text-align: center; margin: 2.5rem 0; }
+.text hr::after { content: "· · ·"; color: var(--tlmeny); letter-spacing: 0.5em; }
+.spat { font-family: var(--sans); font-size: 0.85rem; margin-top: 4rem; }

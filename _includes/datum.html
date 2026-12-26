@@ -1,0 +1,3 @@
+{%- assign mesiace = "januára,februára,marca,apríla,mája,júna,júla,augusta,septembra,októbra,novembra,decembra" | split: "," -%}
+{%- assign m = include.d | date: "%-m" | minus: 1 -%}
+{{ include.d | date: "%-d" }}. {{ mesiace[m] }} {{ include.d | date: "%Y" }}

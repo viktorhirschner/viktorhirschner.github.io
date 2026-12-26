@@ -1,1 +1,13 @@
- <div id="zf-widget-root-id"></div> <script type="text/javascript" src='https://js.zohostatic.com/books/zfwidgets/assets/js/zf-widget.js'></script> <script> var pricingTableComponentOptions = { id: 'zf-widget-root-id', product_id: '2-8bc35040d3d671f47ee734c4de3f95f7fb19043016bc3c0a9c673cbb3b33edecaeba3240d15b3c8ae36722d5d8638f7eab17a77d2d3e5af0ff98df96fdf6998e', template: 'elegant', most_popular_plan: '', is_group_by_frequency: false, group_options: [ ], plans: [ { plan_code: '1Y-Suite' }, { plan_code: '3Y-Suite' }, ], theme: { color: '#7952b3', theme_color_light: ''}, button_text: 'Subscribe', product_url: 'https://subscriptions.zoho.eu', price_caption: '', language_code: 'en', open_inSameTab: false }; ZFWidget.init('zf-pricing-table', pricingTableComponentOptions); </script> 
+---
+
+---
+<section class="uvod">
+  <h1>[Vaše meno]</h1>
+  <p>[Sem napíšte 2 – 3 vety o sebe a o tom, o čom tu píšete. Napríklad: Píšem o technológiách, práci a veciach, nad ktorými premýšľam dlhšie než pár minút.]</p>
+  <p class="odkazy"><a href="{{ '/o-mne/' | relative_url }}">Viac o mne</a> · <a href="mailto:[vas@email.sk]">[vas@email.sk]</a></p>
+</section>
+
+<section>
+  <h2 class="sekcia">Články</h2>
+  {% include zoznam.html posts=site.posts %}
+</section>
