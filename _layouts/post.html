@@ -1,6 +1,40 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  Obsah článku sa tvorí sám z medzinadpisov. Použije sa najvyššia úroveň (#, ## alebo ###),
+  ktorá má v článku aspoň dva medzinadpisy. Ak taká nie je, obsah sa nezobrazí.
+  Vypnutie v jednom článku: do hlavičky článku pridajte riadok  obsah: false
+{%- endcomment -%}
+{%- assign polozky = "" -%}
+{%- assign pocet = 0 -%}
+{%- assign ocislovane = false -%}
+{%- unless page.obsah == false -%}
+  {%- assign urovne = "h1,h2,h3" | split: "," -%}
+  {%- for u in urovne -%}
+    {%- assign otvor = "<" | append: u -%}
+    {%- assign zatvor = "</" | append: u | append: ">" -%}
+    {%- assign casti = content | split: otvor -%}
+    {%- assign polozky = "" -%}
+    {%- assign pocet = 0 -%}
+    {%- assign ocislovane = false -%}
+    {%- for cast in casti offset: 1 -%}
+      {%- assign nadpis = cast | split: zatvor | first -%}
+      {%- assign znacka = nadpis | split: ">" | first -%}
+      {%- if znacka contains 'id="' -%}
+        {%- assign kotva = znacka | split: 'id="' | last | split: '"' | first -%}
+        {%- assign nazov = nadpis | prepend: otvor | strip_html | strip -%}
+        {%- if nazov != "" -%}
+          {%- assign zaciatok = nazov | slice: 0 -%}
+          {%- if pocet == 0 and "0123456789" contains zaciatok -%}{%- assign ocislovane = true -%}{%- endif -%}
+          {%- assign pocet = pocet | plus: 1 -%}
+          {%- capture polozky -%}{{ polozky }}<li><a href="#{{ kotva }}">{{ nazov }}</a></li>{%- endcapture -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if pocet > 1 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
 <article class="clanok">
   <header>
     <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{% include datum.html d=page.date %}</time>
@@ -9,6 +43,37 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="perex">{{ page.description }}</p>{% endif %}
   </header>
+  {%- if pocet > 1 %}
+  <style>
+    .obsah { margin: 0 0 2.5rem; padding: 1.2rem 0; border: solid var(--linka); border-width: 1px 0; line-height: 1.4; }
+    .obsah p { margin: 0 0 0.8rem; font-weight: 600; }
+    .obsah ol { margin: 0; padding: 0 0 0 1.5rem; }
+    .obsah ol.ocislovane { list-style: none; padding-left: 0; }
+    .obsah li { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--tlmeny); overflow-wrap: break-word; }
+    .obsah li:last-child { margin-bottom: 0; }
+    .obsah a { color: inherit; text-decoration: none; }
+    .obsah a:hover { color: var(--text); }
+    .text h1, .text h2, .text h3 { scroll-margin-top: 1.5rem; }
+    .text h1 { font-size: 1.7rem; margin: 3rem 0 0.9rem; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    /* Široká obrazovka: obsah stojí vľavo od textu a pri čítaní zostáva na očiach */
+    @media (min-width: 1200px) {
+      .clanok { position: relative; }
+      .obsah {
+        position: absolute; top: 0; bottom: 0; right: calc(100% + 2.5rem);
+        width: min(14rem, calc(50vw - var(--sirka) / 2 - 3.5rem));
+        margin: 0; padding: 0; border: 0;
+      }
+      .obsah-vnutro { position: sticky; top: 2.5rem; max-height: calc(100vh - 5rem); overflow-y: auto; }
+    }
+  </style>
+  <nav class="obsah" aria-label="Obsah článku">
+    <div class="obsah-vnutro">
+      <p>Obsah</p>
+      <ol{% if ocislovane %} class="ocislovane"{% endif %}>{{ polozky }}</ol>
+    </div>
+  </nav>
+  {%- endif %}
   <div class="text">
     {{ content }}
   </div>
